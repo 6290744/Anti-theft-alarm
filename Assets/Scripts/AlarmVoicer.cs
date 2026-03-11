@@ -8,6 +8,8 @@ public class AlarmVoicer : MonoBehaviour
     [SerializeField] private float _maximumVolumeValue = 1f;
     [SerializeField] private float _minimumVolumeValue = 0f;
     [SerializeField] private float _volumeChangeRate = 1f;
+    
+    private Coroutine _changeAlarmVolume;
 
     private void OnEnable()
     {
@@ -27,7 +29,7 @@ public class AlarmVoicer : MonoBehaviour
         {
             _audioSource.Play();
             
-            StartCoroutine(ChangeAlarmVolumeTo(_maximumVolumeValue));
+            _changeAlarmVolume = StartCoroutine(ChangeAlarmVolumeTo(_maximumVolumeValue));
         }
     }
 
@@ -35,6 +37,8 @@ public class AlarmVoicer : MonoBehaviour
     {
         if (collider.gameObject.TryGetComponent(out Thief _))
         {
+            StopCoroutine(_changeAlarmVolume);
+            
             StartCoroutine(ChangeAlarmVolumeTo(_minimumVolumeValue));
         }
     }
