@@ -37,7 +37,10 @@ public class AlarmVoicer : MonoBehaviour
     {
         if (collider.gameObject.TryGetComponent(out Thief _))
         {
-            StopCoroutine(_changeAlarmVolume);
+            if (_changeAlarmVolume != null)
+            {
+                StopCoroutine(_changeAlarmVolume);
+            }
             
             StartCoroutine(ChangeAlarmVolumeTo(_minimumVolumeValue));
         }
