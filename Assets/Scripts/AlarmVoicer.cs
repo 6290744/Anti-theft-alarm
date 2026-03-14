@@ -12,24 +12,18 @@ public class AlarmVoicer : MonoBehaviour
 
     public void StartAlarm()
     {
-        if (_changeAlarmVolume != null)
-        {
-            StopCoroutine(_changeAlarmVolume);
-        }
+        StopExistingAlarmVolumeChange();
 
         _audioSource.Play();
 
-        _changeAlarmVolume = StartCoroutine(ChangeAlarmVolumeTo(_maximumVolumeValue));
+        StartAlarmVolumeChange(_maximumVolumeValue);
     }
 
     public void StopAlarm()
     {
-        if (_changeAlarmVolume != null)
-        {
-            StopCoroutine(_changeAlarmVolume);
-        }
+        StopExistingAlarmVolumeChange();
 
-        _changeAlarmVolume = StartCoroutine(ChangeAlarmVolumeTo(_minimumVolumeValue));
+        StartAlarmVolumeChange(_minimumVolumeValue);
     }
 
     private IEnumerator ChangeAlarmVolumeTo(float targetValue)
@@ -46,5 +40,18 @@ public class AlarmVoicer : MonoBehaviour
         {
             _audioSource.Stop();
         }
+    }
+
+    private void StopExistingAlarmVolumeChange()
+    {
+        if (_changeAlarmVolume != null)
+        {
+            StopCoroutine(_changeAlarmVolume);
+        }
+    }
+
+    private void StartAlarmVolumeChange(float targetValue)
+    {
+        _changeAlarmVolume = StartCoroutine(ChangeAlarmVolumeTo(targetValue));
     }
 }
